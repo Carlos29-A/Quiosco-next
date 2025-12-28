@@ -1,3 +1,4 @@
+import { completeOrder } from "@/src/actions/order/complete-order-actions";
 import { OrderWithProducts } from "@/src/interfaces/OrderItem-interface";
 import { formatCurrency } from "@/src/utils";
 import Image from "next/image"
@@ -10,7 +11,7 @@ interface Props {
 
 export const OrderCard = ({order} : Props) => {
 
-    console.log(order);
+    
 
     return (
         <div className="flex min-h-screen">
@@ -64,11 +65,11 @@ export const OrderCard = ({order} : Props) => {
                                 {formatCurrency(order.total)}
                             </h6>
                         </div>
-                        <form>
-
+                        <form action={completeOrder}>
+                            <input type="hidden" name="orderId" value={order.id}/>
                             <input
                                 type="submit"
-                                value="Marcar como pagada"
+                                value="Marcar como completada"
                                 className="mt-4 w-full cursor-pointer rounded-lg bg-gray-800 px-4 py-2 text-center text-white transition-all hover:bg-gray-900"
                             />
                         </form>

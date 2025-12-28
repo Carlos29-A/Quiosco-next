@@ -1,5 +1,5 @@
 import { Product } from "@/src/generated/prisma/client"
-import { formatCurrency } from "@/src/utils"
+import { formatCurrency, getImagePath } from "@/src/utils"
 import Image from "next/image"
 import { AddProductButton } from "./AddProductButton"
 
@@ -8,10 +8,14 @@ interface Props {
 }
 
 export const ProductCard = ({product} : Props) => {
+
+    const image = getImagePath(product.image);
+
+
   return (
     <div className="border bg-white border-gray-200">
         <Image
-            src={`/products/${product.image}.jpg`}
+            src={image}
             alt={product.name}
             width={400}
             height={500}
